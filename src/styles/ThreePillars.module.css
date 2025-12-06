@@ -1,0 +1,129 @@
+.pillars {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card {
+    width: 350px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    /* rounded-xl */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* shadow-md */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    /* shadow-lg */
+}
+
+.image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    /* rounded-lg */
+    margin-bottom: 16px;
+}
+
+.tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #18181B;
+    /* Zinc-900 */
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.button {
+    width: 100%;
+    height: 48px;
+    background: #13a4ec;
+    /* Primary Blue from reference */
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    /* rounded-lg */
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover {
+    background-color: #0e8bc7;
+    /* Slightly darker */
+}
+
+.buttonSecondary {
+    background: transparent;
+    color: #13a4ec;
+    border: 1px solid #13a4ec;
+}
+
+.buttonSecondary:hover {
+    background: #f0f9ff;
+    color: #0e8bc7;
+}
+
+/* Badge simplified to match clean aesthetic */
+.locationBadge {
+    position: absolute;
+    top: 32px;
+    /* Adjusted for padding */
+    right: 32px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 400px;
+    }
+}

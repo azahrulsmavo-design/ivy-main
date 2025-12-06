@@ -1,0 +1,211 @@
+.header {
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    /* Vertical Center */
+    justify-content: space-between;
+    padding: 0 120px;
+    box-sizing: border-box;
+    background: transparent;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Sticky / Shrink State */
+.header.sticky {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    height: 60px;
+}
+
+.leftSection {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logoText {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: #FFFFFF;
+    /* Default White Top */
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform-origin: left center;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    line-height: 1;
+}
+
+.header.sticky .logoText {
+    transform: scale(0.92);
+    color: var(--text-primary);
+    /* Dark Sticky */
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    height: 100%;
+}
+
+.navItem {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #FFFFFF;
+    /* Default White Top */
+    text-decoration: none;
+    position: relative;
+    transition: all 0.2s ease-out;
+    padding-bottom: 4px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    /* Full height to align */
+}
+
+.header.sticky .navItem {
+    color: #1A1A1A;
+    /* Dark Sticky */
+}
+
+.navItem:hover {
+    letter-spacing: 0.17em;
+    color: var(--accent-brown);
+    opacity: 1;
+}
+
+.navItem::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 28px;
+    /* Adjust based on height alignment */
+    left: 0;
+    background-color: var(--accent-brown);
+    transition: width 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.navItem:hover::after {
+    width: 100%;
+}
+
+/* Dropdown Wrapper */
+.navItemWrapper {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    background-color: #FFFFFF;
+    /* Force White BG */
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 20px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    border: 1px solid var(--border-color);
+}
+
+.dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdownItem {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-primary);
+    /* Dark text inside dropdown */
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    padding: 12px 30px;
+    transition: background 0.2s, color 0.2s;
+    display: block;
+}
+
+.dropdownItem:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: var(--accent-brown);
+}
+
+/* Social/Contact Icons Group */
+.iconGroup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: 56px;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    /* White separator top */
+    padding-left: 20px;
+    height: 24px;
+    transition: border-color 0.3s ease;
+}
+
+.header.sticky .iconGroup {
+    border-left: 1px solid var(--border-color);
+    /* Dark separator sticky */
+}
+
+.icon {
+    color: #FFFFFF;
+    /* White Top */
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.header.sticky .icon {
+    color: var(--text-primary);
+    /* Dark Sticky */
+}
+
+.icon:hover {
+    opacity: 1;
+    color: var(--accent-brown);
+}
+
+@media (max-width: 1024px) {
+    .header {
+        padding: 0 40px;
+        height: 80px;
+    }
+
+    .header.sticky {
+        height: 70px;
+    }
+
+    .nav {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 20px;
+    }
+}

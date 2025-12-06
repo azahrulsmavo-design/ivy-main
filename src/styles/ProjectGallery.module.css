@@ -1,0 +1,104 @@
+.section {
+    padding: 100px 0;
+    /* Vertical spacing only */
+    background: transparent;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 0 20px;
+}
+
+.title {
+    font-family: 'Prata', serif;
+    font-size: 32px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+}
+
+/* Masonry Logic - Edge to Edge */
+.masonryGrid {
+    column-count: 4;
+    /* Vorrath spec: 4 cols */
+    column-gap: 0;
+    /* 0px spacing */
+    width: 100%;
+}
+
+.gridItem {
+    break-inside: avoid;
+    margin-bottom: 0;
+    /* No gaps */
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    line-height: 0;
+    /* Remove vertical gap */
+}
+
+.image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: grayscale(20%);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Corner Label */
+.cornerLabel {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 4px 8px;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Hover Effects */
+.gridItem:hover .image {
+    transform: scale(1.02);
+    filter: grayscale(0%);
+}
+
+.gridItem:hover .overlay {
+    opacity: 1;
+}
+
+.gridItem:hover .cornerLabel {
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .masonryGrid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .masonryGrid {
+        column-count: 1;
+    }
+}
